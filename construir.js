@@ -354,7 +354,7 @@ pagina({
         <div class="compra-rapida">
           <span class="precio grande">${soles(x.precio)}</span>
           <button type="button" class="boton" data-agregar="${x.id}">Agregar al carrito</button>
-          <a class="enlace" href="${p}${urlProducto(x)}">Ver detalle</a>
+          <a class="boton" href="${p}${urlProducto(x)}">Ver detalle</a>
         </div>
       </div>
     </article>`).join('')}
@@ -373,8 +373,8 @@ const filaSabor = (p, s) => `<article class="sabor">
     <p>${esc(s.descripcion)}</p>
     <ul class="ingredientes">${s.ingredientes.map((i) => `<li><img src="${p}img/${i.src}" alt="" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><span>${esc(i.nombre)}</span></li>`).join('')}</ul>
     <div class="acciones">
-      <button type="button" class="boton contorno" data-agregar="doypack" data-variante="${esc(s.nombre)}">Agregar doypack · ${soles(doypack.precio)}</button>
-      <a class="boton contorno" href="${p}${urlSabor(s.nombre)}">Ver detalle</a>
+      <button type="button" class="boton" data-agregar="doypack" data-variante="${esc(s.nombre)}">Agregar doypack · ${soles(doypack.precio)}</button>
+      <a class="boton" href="${p}${urlSabor(s.nombre)}">Ver detalle</a>
     </div>
   </div>
 </article>`;
@@ -418,7 +418,7 @@ const CONSERVAR = [
   ['gota', 'Lugar fresco y seco', 'Guárdalo en la alacena, lejos de la humedad.'],
   ['sol', 'Lejos del sol', 'Así los ingredientes conservan mejor su color y su aroma.'],
   ['candado', 'Bien cerrado', 'Cierra el zip del doypack o la tapa del frasco después de cada uso.'],
-  ['calendario', 'Consúmelo entre 3 y 6 meses', 'El plazo depende del sabor. Revisa la fecha de elaboración en la etiqueta.']
+  ['calendario', 'Revisa la fecha de vencimiento', 'Consumir antes de los 3 meses.']
 ];
 const tituloPrep = (ante, id, titulo, texto) => `<span class="antetitulo">${ante}</span>
     <h2 id="${id}">${titulo}</h2>
@@ -558,18 +558,18 @@ for (const x of productos.filter((y) => y.slug)) {
       <form class="opciones" data-producto='${esc(JSON.stringify(datosProducto))}'>
         ${x.variantes.length ? `<fieldset><legend>Presentación</legend><div class="pildoras">${x.variantes.map((v, i) => `<label class="pildora"><input type="radio" name="variante" value="${esc(v.nombre)}" data-precio="${v.precio}" data-foto="${v.imagen}"${i ? '' : ' checked'}><span>${esc(v.nombre)}${x.precio !== x.precioMax ? ` · ${soles(v.precio)}` : ''}</span></label>`).join('')}</div></fieldset>` : ''}
         ${x.eligeFrasco ? `<fieldset><legend>Frasco que va dentro</legend><div class="pildoras">${FRASCOS_OPCION.map((f, i) => `<label class="pildora"><input type="radio" name="frasco" value="${f}"${i ? '' : ' checked'}><span>${f}</span></label>`).join('')}</div></fieldset>` : ''}
-        ${llevaTarjeta(x) ? `<fieldset class="elige-tarjeta"><legend>Tarjeta navideña <small>(incluida)</small></legend>
-          <p class="nota">Elige el modelo; la dedicatoria la escribes al enviar el pedido.</p>
+        ${llevaTarjeta(x) ? `<fieldset class="elige-tarjeta"><legend>Tarjeta navideña <small>(1 por box, incluida)</small></legend>
+          <p class="nota">Elige el modelo; la dedicatoria la escribes al enviar el pedido. Para otro box con otra tarjeta, agrégalo de nuevo.</p>
           <div class="tarjetas-opcion">${cat.tarjetas.map((t) => `<label class="opcion-tarjeta"><input type="radio" name="tarjeta" value="Modelo ${t.modelo}"><span><img src="${p}img/${t.mini.src}" alt="Tarjeta navideña modelo ${t.modelo}" width="${t.mini.w}" height="${t.mini.h}" loading="lazy" decoding="async"><b>Modelo ${t.modelo}</b></span></label>`).join('')}</div>
-        </fieldset>` : ''}
-        <div class="cantidad-fila">
+        </fieldset>
+        <input type="hidden" name="cantidad" value="1">` : `<div class="cantidad-fila">
           <label for="cantidad">Cantidad</label>
           <div class="cantidad" data-cantidad>
             <button type="button" data-menos aria-label="Quitar uno">−</button>
             <input id="cantidad" name="cantidad" type="number" inputmode="numeric" min="1" max="20" value="1">
             <button type="button" data-mas aria-label="Agregar uno">+</button>
           </div>
-        </div>
+        </div>`}
         <div class="acciones">
           <button type="submit" class="boton">Agregar al carrito</button>
           <a class="boton contorno" data-pedir-ahora data-ubicacion="producto" href="${waEnlace(`Hola, AROMA. Quisiera pedir: ${x.nombre}.`)}" rel="noopener">Pedir por WhatsApp</a>

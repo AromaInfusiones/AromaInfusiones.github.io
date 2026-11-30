@@ -178,8 +178,11 @@
       actualizar();
     });
     form.addEventListener('input', actualizar);
-    form.querySelector('[data-menos]').addEventListener('click', () => { cantidad.value = Math.max(1, (parseInt(cantidad.value, 10) || 1) - 1); actualizar(); });
-    form.querySelector('[data-mas]').addEventListener('click', () => { cantidad.value = Math.min(MAX, (parseInt(cantidad.value, 10) || 1) + 1); actualizar(); });
+    // Los boxes con tarjeta no tienen selector de cantidad (1 tarjeta por box)
+    const menos = form.querySelector('[data-menos]');
+    const mas = form.querySelector('[data-mas]');
+    if (menos) menos.addEventListener('click', () => { cantidad.value = Math.max(1, (parseInt(cantidad.value, 10) || 1) - 1); actualizar(); });
+    if (mas) mas.addEventListener('click', () => { cantidad.value = Math.min(MAX, (parseInt(cantidad.value, 10) || 1) + 1); actualizar(); });
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const s = seleccion();

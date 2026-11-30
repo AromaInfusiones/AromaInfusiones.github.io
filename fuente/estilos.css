@@ -121,11 +121,18 @@ small { font-size: 0.85em; }
 .banda-texto { padding-block: 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .banda-texto p { max-width: 820px; font-size: 1.2rem; color: var(--texto-suave); }
 .banda h1 .manuscrita { color: var(--verde); }
-.banda.foto-navidad { position: relative; color: var(--blanco); border: 0; background: var(--verde) url('../img/fondo-navidad.jpg') center 35% / cover no-repeat; }
-.banda.foto-navidad::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(8, 50, 32, 0.62), rgba(8, 50, 32, 0.78)); }
-.banda.foto-navidad .banda-texto { position: relative; padding-block: 112px; }
-.banda.foto-navidad .antetitulo { color: var(--crema); }
-.banda.foto-navidad p { color: #F2F5F0; }
+/* Portadas con foto: misma calidez que la portada del inicio (capa café, no verde) */
+.banda.con-foto { position: relative; color: var(--blanco); border: 0; background-color: var(--cafe-oscuro); background-size: cover; background-repeat: no-repeat; background-position: center; }
+.banda.con-foto::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(36, 22, 12, 0.52), rgba(36, 22, 12, 0.66)); }
+.banda.con-foto .banda-texto { position: relative; padding-block: 112px; }
+.banda.con-foto .antetitulo { color: var(--crema); }
+.banda.con-foto p { color: #F5EADB; }
+.banda.con-foto h1 .manuscrita { color: var(--crema); }
+.banda.foto-navidad { background-image: url('../img/banda-navidad.jpg'); background-position: center 60%; }
+.banda.foto-frascos { background-image: url('../img/banda-frascos.jpg'); background-position: center 55%; }
+.banda.foto-doypacks { background-image: url('../img/banda-doypacks.jpg'); }
+.banda.foto-nosotros { background-image: url('../img/banda-nosotros.jpg'); background-position: center 50%; }
+.banda.foto-nosotros::before { background: linear-gradient(rgba(58, 38, 22, 0.62), rgba(58, 38, 22, 0.72)); }
 
 /* Tarjetas de producto */
 .rejilla { display: grid; gap: 16px; }
@@ -227,7 +234,7 @@ small { font-size: 0.85em; }
 @media (min-width: 700px) { .sabor { grid-template-columns: 190px 1fr; gap: 44px; } .sabor-sticker { width: 190px; height: 190px; } }
 
 /* Cómo preparar (diseño del prototipo) */
-.prep-cabecera { position: relative; color: var(--blanco); background: var(--cafe-oscuro) url('../img/fondo-frascos.jpg') center 55% / cover no-repeat; }
+.prep-cabecera { position: relative; color: var(--blanco); background: var(--cafe-oscuro) url('../img/banda-preparar.jpg') center 45% / cover no-repeat; }
 .prep-cabecera::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(36, 24, 18, 0.60), rgba(36, 24, 18, 0.74)); }
 .prep-cabecera .contenedor { position: relative; padding-block: 104px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
 .prep-cabecera h1 { font-size: clamp(2.6rem, 5.5vw, 4.4rem); line-height: 1.05; }

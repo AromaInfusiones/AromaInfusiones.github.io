@@ -292,7 +292,7 @@ ${cierre(p)}`
 pagina({
   ruta: 'navidad/', activo: 'navidad/', titulo: 'Boxes navideños 2026 en Lima',
   descripcion: 'Boxes navideños y detalles para amigo secreto, armados a mano con un frasco de infusiones AROMA a elección. Desde S/ 10, delivery en Lima.',
-  cuerpo: (p) => `${encabezado('Colección de temporada', 'Navidad 2026', 'Boxes armados a mano, cada uno con un frasco AROMA a elección y una tarjeta personalizada.', 'foto-navidad')}
+  cuerpo: (p) => `${encabezado('Colección de temporada', 'Navidad 2026', 'Boxes armados a mano, cada uno con un frasco AROMA a elección y una tarjeta personalizada.', 'con-foto foto-navidad')}
 <section class="seccion">
   <div class="contenedor">
     <div class="seccion-titulo izquierda"><h2>Detalles navideños</h2><p>Para amigo secreto y pequeños regalos.</p></div>
@@ -337,7 +337,7 @@ ${cierre(p)}`
 pagina({
   ruta: 'frascos/', activo: 'frascos/', titulo: 'Frascos de infusiones artesanales',
   descripcion: 'Frascos AROMA con 10 bolsitas de infusiones artesanales: Frutas Silvestres, Hierbas del Campo y Bosque de Sabores. S/ 20 cada uno.',
-  cuerpo: (p) => `${encabezado('Frascos AROMA', 'Tres frascos, seis sabores', 'Cada frasco trae 10 bolsitas de 5 g, en vidrio borosilicato con tapa de bambú.')}
+  cuerpo: (p) => `${encabezado('Frascos AROMA', 'Tres frascos, seis sabores', 'Cada frasco trae 10 bolsitas de 5 g, en vidrio borosilicato con tapa de bambú.', 'con-foto foto-frascos')}
 <section class="seccion">
   <div class="contenedor lista-frascos">
     ${porGrupo('frasco').map((x) => `<article class="frasco">
@@ -374,7 +374,7 @@ const filaSabor = (p, s) => `<article class="sabor">
 pagina({
   ruta: 'doypacks/', activo: 'doypacks/', titulo: 'Infusiones artesanales en doypack',
   descripcion: 'Seis sabores de infusiones artesanales AROMA en doypack de 10 bolsitas: frutas, hierbas y especias deshidratadas, sin saborizantes artificiales. S/ 15.',
-  cuerpo: (p) => `${encabezado('Nuestras infusiones', 'Aroma en <span class="manuscrita">doypack</span>', '')}
+  cuerpo: (p) => `${encabezado('Nuestras infusiones', 'Aroma en <span class="manuscrita">doypack</span>', 'Seis sabores con frutas, hierbas y especias deshidratadas.', 'con-foto foto-doypacks')}
 <section class="seccion">
   <div class="contenedor doypack">
     ${img(p, doypack.imagenes[0], { clase: 'doypack-foto', lazy: false })}
@@ -503,7 +503,7 @@ pagina({
 pagina({
   ruta: 'nosotros/', activo: 'nosotros/', titulo: 'Nuestra historia',
   descripcion: 'AROMA es un emprendimiento familiar de Lima: infusiones artesanales con ilustraciones propias y boxes de regalo hechos a mano.',
-  cuerpo: (p) => `${encabezado('Hecho a mano, en familia', 'Nuestra historia', '')}
+  cuerpo: (p) => `${encabezado('Hecho a mano, en familia', 'Nuestra historia', '', 'con-foto foto-nosotros')}
 <section class="seccion">
   <div class="contenedor nosotros">
     ${fotoNosotros(p)}

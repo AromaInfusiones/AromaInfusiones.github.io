@@ -397,41 +397,107 @@ ${[['Familia frutal', 'Frutas Silvestres'], ['Familia herbal', 'Hierbas del Camp
 ${cierre(p)}`
 });
 
-// ---------- Cómo preparar ----------
-const frascosLista = porGrupo('frasco');
+// ---------- Cómo preparar (mismo diseño que la página «Cómo preparar» del prototipo) ----------
+// Textos largos de cada sabor y en qué frascos viene, tal como en el prototipo aprobado
+const SABOR_PREPARAR = {
+  'Brisa de Frutos Rojos': ['Una delicada combinación de cereza, arándano y fresa. La canela y el clavo aportan notas cálidas y especiadas, creando una infusión aromática y reconfortante para cualquier momento del día.', 'Frasco Frutas Silvestres (4 bolsitas) y Bosque de Sabores (2).'],
+  'Tropical Dorado': ['La jugosa dulzura del mango y la piña se fusiona con la vibrante naranja y el toque dorado de la cúrcuma. Una infusión exótica que despierta los sentidos.', 'Frasco Frutas Silvestres (3 bolsitas) y Bosque de Sabores (2).'],
+  'Abrazo Cítrico': ['La frescura de la naranja y la chispa del limón se abrazan con la dulzura de la manzana y el toque especiado del kión.', 'Frasco Frutas Silvestres (3 bolsitas) y Bosque de Sabores (1).'],
+  'Armonía Natural': ['La frescura cítrica de la hierba luisa y la dulzura de la manzana y la piña se entrelazan con las notas envolventes de la canela y el clavo.', 'Frasco Hierbas del Campo (4 bolsitas) y Bosque de Sabores (1).'],
+  'Equilibrio Andino': ['La tradición herbal del cedrón y la muña, de aroma mentolado, se combina con la chispa del limón y el toque dorado de la cúrcuma. Una infusión refrescante.', 'Frasco Hierbas del Campo (3 bolsitas) y Bosque de Sabores (2).'],
+  'Esencia Roja': ['El vibrante carácter del hibisco se une al brillo de la naranja, realzado por el calor profundo de la canela y el clavo. Una infusión intensa para tus momentos de pausa.', 'Frasco Hierbas del Campo (3 bolsitas) y Bosque de Sabores (2).']
+};
+const CONSERVAR = [
+  ['gota', 'Lugar fresco y seco', 'Guárdalo en la alacena, lejos de la humedad.'],
+  ['sol', 'Lejos del sol', 'Así los ingredientes conservan mejor su color y su aroma.'],
+  ['candado', 'Bien cerrado', 'Cierra el zip del doypack o la tapa del frasco después de cada uso.'],
+  ['calendario', 'Consúmelo entre 3 y 6 meses', 'El plazo depende del sabor. Revisa la fecha de elaboración en la etiqueta.']
+];
+const tituloPrep = (ante, id, titulo, texto) => `<span class="antetitulo">${ante}</span>
+    <h2 id="${id}">${titulo}</h2>
+    ${texto ? `<p class="prep-intro">${texto}</p>` : ''}`;
+const tarjetaSabor = (p, sb) => {
+  const [largo, vieneEn] = SABOR_PREPARAR[sb.nombre] || [sb.descripcion, ''];
+  return `<article class="prep-sabor">
+        <div class="prep-sabor-cabeza" style="background: ${sb.colorFondo}; color: ${sb.colorTexto}">
+          <img src="${p}img/${sb.sticker.src}" alt="Sticker ${esc(sb.nombre)}" width="${sb.sticker.w}" height="${sb.sticker.h}" loading="lazy" decoding="async">
+          <div><h4>${esc(sb.nombre)}</h4><span>${esc(sb.frase)}</span></div>
+        </div>
+        <div class="prep-sabor-cuerpo">
+          <p>${esc(largo)}</p>
+          <div class="prep-ingredientes">
+            <span class="prep-etiqueta">Ingredientes deshidratados</span>
+            <ul>${sb.ingredientes.map((i) => `<li><img src="${p}img/${i.src}" alt="" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><span>${esc(i.nombre)}</span></li>`).join('')}</ul>
+          </div>
+          <div class="prep-medidas">
+            <div><b>200 ml</b><span>de agua</span></div>
+            <div><b>95 °C</b><span>recién hervida</span></div>
+            <div><b>5 a 8 min</b><span>de reposo</span></div>
+          </div>
+          ${vieneEn ? `<span class="prep-viene"><b>Viene en:</b> ${esc(vieneEn)}</span>` : ''}
+        </div>
+      </article>`;
+};
 pagina({
   ruta: 'como-preparar/', activo: 'como-preparar/', titulo: 'Cómo preparar las infusiones',
-  descripcion: 'Cómo preparar una infusión AROMA paso a paso, cómo conservarla y qué sabores trae cada frasco.',
-  cuerpo: (p) => `${encabezado('Cómo preparar', 'Cuatro pasos, la misma receta para todos los sabores', 'Las indicaciones de nuestras etiquetas, paso a paso.')}
-<section class="seccion">
-  <div class="contenedor">${pasosPreparar()}</div>
-</section>
-<section class="seccion suave">
+  descripcion: 'Cómo preparar cada infusión AROMA, qué ingredientes lleva cada sabor, qué trae cada frasco y cómo conservarla.',
+  cuerpo: (p) => `<section class="prep-cabecera">
   <div class="contenedor">
-    <div class="seccion-titulo"><h2>Para que conserve su aroma</h2></div>
-    <ul class="consejos">
-      ${[['gota', 'Lugar fresco y seco', 'Guárdalo en la alacena, lejos de la humedad.'], ['sol', 'Lejos del sol', 'Así los ingredientes conservan mejor su color y su aroma.'], ['candado', 'Bien cerrado', 'Cierra el zip del doypack o la tapa del frasco después de cada uso.'], ['calendario', 'Consúmelo entre 3 y 6 meses', 'El plazo depende del sabor. Revisa la fecha de elaboración en la etiqueta.']]
-        .map(([i, t, d]) => `<li>${icono(i, 32)}<div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
-    </ul>
+    <h1>Cómo preparar</h1>
+    <p>Cómo preparar cada infusión AROMA, qué ingredientes lleva y cómo conservarla.</p>
   </div>
 </section>
-<section class="seccion">
+<section class="prep-seccion primera" aria-labelledby="t-preparar">
   <div class="contenedor">
-    <div class="seccion-titulo"><h2>¿Qué trae cada frasco?</h2><p>Los seis sabores, con sus ingredientes, están en <a href="${p}doypacks/">Doypacks</a>.</p></div>
-    <div class="frascos-contenido">${frascosLista.map((x) => `<article>
-      <h3>${esc(x.nombre.replace(/^Frasco /, ''))}</h3>
-      <ul class="filas-frasco">${x.frasco.filas.map(([s, n]) => `<li><span>${esc(s)}</span><span>${esc(n)}</span></li>`).join('')}</ul>
+    ${tituloPrep('Preparación', 't-preparar', 'Cuatro pasos, la misma receta para todos los sabores', 'Son las indicaciones de nuestras etiquetas. Cada bolsita trae 5 g de ingredientes deshidratados: frutas, hierbas y especias.')}
+    <ol class="prep-pasos">${PREPARAR.map(([i, t, d], n) => `<li>
+      <div class="prep-paso-cabeza"><span class="prep-paso-icono">${icono(i, 28)}</span><span class="paso-numero">Paso ${n + 1}</span></div>
+      <h3>${t}</h3>
+      <p>${d}</p>
+    </li>`).join('')}</ol>
+    <div class="prep-chips">
+      <span class="prep-chip verde">${icono('termometro', 20)} Solo con agua caliente</span>
+      <span class="prep-chip terracota"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.6 5.6l12.8 12.8"/></svg> Cada bolsita se usa una sola vez</span>
+    </div>
+  </div>
+</section>
+<section class="prep-seccion" aria-labelledby="t-sabores">
+  <div class="contenedor">
+    ${tituloPrep('Nuestros sabores', 't-sabores', 'Seis infusiones artesanales', 'Tres frutales de la línea Frutas Silvestres y tres herbales de Hierbas del Campo. Todas se venden en doypack y vienen en nuestros frascos.')}
+    ${['Frutas Silvestres', 'Hierbas del Campo'].map((linea) => `<div class="prep-linea">
+      <h3>Línea ${linea}</h3>
+      <div class="prep-sabores">${cat.sabores.filter((sb) => sb.linea === linea).map((sb) => tarjetaSabor(p, sb)).join('')}</div>
+    </div>`).join('')}
+  </div>
+</section>
+<section class="prep-seccion" aria-labelledby="t-frascos">
+  <div class="contenedor">
+    ${tituloPrep('Frascos', 't-frascos', '¿Qué trae cada frasco?', 'Cada frasco de vidrio con tapa de bambú trae 10 bolsitas de 5 g. Al terminarlo, puedes reutilizarlo.')}
+    <div class="prep-frascos">${porGrupo('frasco').map((x) => `<article>
+      <a href="${p}${urlProducto(x)}">${img(p, x.imagenes[0])}</a>
+      <div>
+        <h3>${esc(x.nombre.replace(/^Frasco /, ''))}</h3>
+        <ul>${x.frasco.filas.map(([sb, n]) => `<li><span>${esc(sb)}</span><b>${esc(n)}</b></li>`).join('')}</ul>
+        <span class="precio">${soles(x.precio)}</span>
+      </div>
     </article>`).join('')}</div>
   </div>
 </section>
-<section class="seccion crema">
-  <div class="contenedor centro-texto">
+<section class="prep-seccion ultima" aria-labelledby="t-conservar">
+  <div class="contenedor">
+    ${tituloPrep('Conservación', 't-conservar', 'Para que conserve su aroma', '')}
+    <ul class="prep-conservar">${CONSERVAR.map(([i, t, d]) => `<li>${icono(i, 30)}<div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="prep-ayuda">
+  <div class="contenedor">
     <h2>¿Dudas sobre algún sabor?</h2>
-    <p>Escríbenos y te ayudamos a elegir.</p>
-    <div class="acciones centro"><a class="boton" href="${WA_GENERAL}" data-ubicacion="como-preparar" rel="noopener">Escribir por WhatsApp</a></div>
+    <p>Escríbenos por WhatsApp y te ayudamos a elegir tu infusión o tu box.</p>
+    <div class="acciones centro"><a class="boton claro" href="${WA_GENERAL}" data-ubicacion="como-preparar" rel="noopener">${icono('chat', 20)} Escríbenos por WhatsApp</a><a class="boton contorno-claro" href="${p}navidad/">Ver catálogo</a></div>
   </div>
 </section>`
 });
+
 
 // ---------- Nosotros ----------
 pagina({

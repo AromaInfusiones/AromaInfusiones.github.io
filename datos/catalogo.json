@@ -1,0 +1,1012 @@
+{
+ "aviso": "Archivo público generado por scripts/exportar-catalogo-web.js. No contiene costos.",
+ "moneda": "PEN",
+ "productos": [
+  {
+   "id": "bolita",
+   "slug": "bolita-navidena",
+   "nombre": "Bolita Navideña",
+   "grupo": "detalle",
+   "precio": 10,
+   "precioMax": 10,
+   "descripcion": "Esfera transparente con 3 sobres de infusión AROMA, chocolates y toffees. Para amigo secreto o para colgar en el árbol.",
+   "incluye": [
+    "Esfera transparente dentro de un estuche transparente",
+    "3 sobres de infusión AROMA",
+    "Chocolates y toffees surtidos (se ve un Old England Toffee)",
+    "Mini piña con estrella, bayas rojas y follaje",
+    "Cinta dorada y lazo estampado (rojo o verde)"
+   ],
+   "nota": "Ideal para amigo secreto o para colgar en el árbol.",
+   "imagenes": [
+    {
+     "src": "productos/bolita-roja.jpg",
+     "w": 900,
+     "h": 1215,
+     "alt": "Bolita Navideña · Lazo rojo"
+    },
+    {
+     "src": "productos/bolita-verde.jpg",
+     "w": 900,
+     "h": 1077,
+     "alt": "Bolita Navideña · Lazo verde"
+    }
+   ],
+   "variantes": [
+    {
+     "nombre": "Lazo rojo",
+     "precio": 10,
+     "imagen": 0
+    },
+    {
+     "nombre": "Lazo verde",
+     "precio": 10,
+     "imagen": 1
+    }
+   ],
+   "eligeFrasco": false,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-07",
+   "slug": "detalle-navideno",
+   "nombre": "Detalle Navideño",
+   "grupo": "detalle",
+   "precio": 39,
+   "precioMax": 39,
+   "descripcion": "Cajita de trupan con un frasco AROMA a elección, cajita de mini chocolates y bastón de caramelo. Ideal para amigo secreto.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Cajita metálica navideña con 4 mini chocolates",
+    "Bastón de caramelo en bolsita",
+    "Piña nevada, bayas rojas y follaje",
+    "Cajita de trupan con asas caladas",
+    "Tarjeta personalizada"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-07-detalle-rojo.jpg",
+     "w": 900,
+     "h": 1200,
+     "alt": "Detalle Navideño · Rojo"
+    },
+    {
+     "src": "productos/box-07-detalle-verde.jpg",
+     "w": 900,
+     "h": 1200,
+     "alt": "Detalle Navideño · Verde"
+    }
+   ],
+   "variantes": [
+    {
+     "nombre": "Rojo",
+     "precio": 39,
+     "imagen": 0
+    },
+    {
+     "nombre": "Verde",
+     "precio": 39,
+     "imagen": 1
+    }
+   ],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-11",
+   "slug": "nochebuena",
+   "nombre": "Nochebuena",
+   "grupo": "detalle",
+   "precio": 39,
+   "precioMax": 39,
+   "descripcion": "Bolsa transparente con asas, un frasco AROMA a elección, Ferrero Rocher y detalle navideño.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Ferrero Rocher T3 (tira de 3 bombones)",
+    "Bastón de caramelo",
+    "Piña natural y rama de frutos rojos con follaje verde",
+    "Bolsa transparente con asas tipo cuero (rosa o beige)",
+    "Tarjeta personalizada"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-11-nochebuena-rosa.jpg",
+     "w": 900,
+     "h": 1197,
+     "alt": "Nochebuena · Asas rosa"
+    },
+    {
+     "src": "productos/box-11-nochebuena-beige.jpg",
+     "w": 900,
+     "h": 1280,
+     "alt": "Nochebuena · Asas beige"
+    }
+   ],
+   "variantes": [
+    {
+     "nombre": "Asas rosa",
+     "precio": 39,
+     "imagen": 0
+    },
+    {
+     "nombre": "Asas beige",
+     "precio": 39,
+     "imagen": 1
+    }
+   ],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-06",
+   "slug": "mi-inicial-navidena",
+   "nombre": "Mi Inicial Navideña",
+   "grupo": "box",
+   "precio": 59,
+   "precioMax": 59,
+   "descripcion": "Caja de trupan con taza de vidrio doble fondo, toffees de menta, chocolate Milky y un frasco AROMA a elección. Inicial en la taza como opción.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Taza de vidrio borosilicato doble fondo de 250 ml",
+    "5 toffees de menta Ambrosoli dentro de la taza",
+    "Posavasos de madera",
+    "Cucharita de madera",
+    "Chocolate con leche La Ibérica Milky",
+    "Bastón de caramelo en bolsita",
+    "Detalle de piña, bayas rojas y follaje",
+    "Caja de trupan con tapa",
+    "Tarjeta personalizada"
+   ],
+   "nota": "Opción con inicial personalizada en la taza, según disponibilidad (consultar).",
+   "imagenes": [
+    {
+     "src": "productos/box-06-mi-inicial.jpg",
+     "w": 900,
+     "h": 823,
+     "alt": "Mi Inicial Navideña"
+    },
+    {
+     "src": "productos/box-06-mi-inicial-verde.jpg",
+     "w": 960,
+     "h": 960,
+     "alt": "Mi Inicial Navideña · Cinta verde"
+    },
+    {
+     "src": "productos/box-06-mi-inicial-roja.jpg",
+     "w": 1000,
+     "h": 1000,
+     "alt": "Mi Inicial Navideña · Cinta roja"
+    }
+   ],
+   "variantes": [
+    {
+     "nombre": "Cinta verde",
+     "precio": 59,
+     "imagen": 1
+    },
+    {
+     "nombre": "Cinta roja",
+     "precio": 59,
+     "imagen": 2
+    }
+   ],
+   "eligeFrasco": true,
+   "opcionInicial": true,
+   "frasco": null
+  },
+  {
+   "id": "box-09",
+   "slug": "cascanueces",
+   "nombre": "Cascanueces",
+   "grupo": "box",
+   "precio": 89,
+   "precioMax": 99,
+   "descripcion": "Osito cascanueces de peluche, chocolate Milky, galletas y un frasco AROMA a elección, en box hexagonal o en forma de árbol.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Osito cascanueces de peluche para colgar (traje rojo o verde)",
+    "Chocolate con leche La Ibérica Milky",
+    "Sobre dorado de galletas Moments",
+    "Bastón de caramelo en bolsita",
+    "Ramillete en saquito de yute con algodón, piña nevada y bayas rojas",
+    "Box hexagonal de madera pino",
+    "Tarjeta personalizada"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-09-cascanueces-hexagono.jpg",
+     "w": 900,
+     "h": 1200,
+     "alt": "Cascanueces · Hexagonal"
+    },
+    {
+     "src": "productos/box-09-cascanueces-pino.jpg",
+     "w": 900,
+     "h": 1200,
+     "alt": "Cascanueces · Forma de árbol"
+    }
+   ],
+   "variantes": [
+    {
+     "nombre": "Hexagonal",
+     "precio": 89,
+     "imagen": 0
+    },
+    {
+     "nombre": "Forma de árbol",
+     "precio": 99,
+     "imagen": 1
+    }
+   ],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-08",
+   "slug": "hada-de-navidad",
+   "nombre": "Hada de Navidad",
+   "grupo": "box",
+   "precio": 89,
+   "precioMax": 89,
+   "descripcion": "Estrella de pino con hadita de tela, caja de Ferrero Rocher, galletas y un frasco AROMA a elección.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Hadita navideña de tela con corona dorada",
+    "Caja dorada Ferrero Rocher de 4 unidades",
+    "Sobre dorado de galletas Moments",
+    "Bastón de caramelo en bolsita",
+    "Ramillete en saquito de yute con piña, abeto y bayas rojas",
+    "Estrella de madera pino",
+    "Tarjeta navideña personalizada"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-08-hada-de-navidad.jpg",
+     "w": 900,
+     "h": 1200,
+     "alt": "Hada de Navidad"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-12",
+   "slug": "belen-peruano",
+   "nombre": "Belén Peruano",
+   "grupo": "box",
+   "precio": 99,
+   "precioMax": 99,
+   "descripcion": "Caja de pino con tapa de vidrio, pesebre de artesanía peruana, esfera navideña AROMA con infusiones, Ferrero Rocher y un frasco AROMA a elección.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Pesebre de artesanía peruana",
+    "Esfera navideña AROMA con 3 infusiones artesanales, adorno de bayas y piña, chocolates y toffees",
+    "Caja de Ferrero Rocher (4 unidades)",
+    "Caja de madera pino con tapa de vidrio (20 × 20 cm)",
+    "Decoración de flor dorada",
+    "Tarjeta navideña"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-12-belen-peruano.jpg",
+     "w": 750,
+     "h": 1000,
+     "alt": "Belén Peruano"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-10",
+   "slug": "copo-de-nieve",
+   "nombre": "Copo de Nieve",
+   "grupo": "box",
+   "precio": 99,
+   "precioMax": 99,
+   "descripcion": "Box hexagonal con taza de muñeco de nieve, paquete de galletas, cajita de mini chocolates y un frasco AROMA a elección.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Taza de cerámica muñeco de nieve",
+    "Galletas Moments con chips de chocolate",
+    "Cajita metálica de rayas verdes con 4 mini chocolates",
+    "Ramillete de algodón, piña nevada y bayas rojas",
+    "Piña decorativa",
+    "Box hexagonal de madera pino con cinta roja",
+    "Tarjeta personalizada"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-10-copo-de-nieve.jpg",
+     "w": 494,
+     "h": 642,
+     "alt": "Copo de Nieve"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-02",
+   "slug": "galletita-de-jengibre",
+   "nombre": "Galletita de Jengibre",
+   "grupo": "box",
+   "precio": 99,
+   "precioMax": 99,
+   "descripcion": "Box de pino con taza de galletita de jengibre, mini panetón, chocolates, galletas y un frasco AROMA a elección.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Taza de cerámica con forma de galletita de jengibre y asa roja",
+    "Mini panetón Bauducco en caja",
+    "2 bombones Ferrero Rocher sueltos",
+    "Sobre dorado de galletas Moments (2 unidades)",
+    "Bastón de caramelo en bolsita transparente",
+    "Ramillete en saquito de yute con piña nevada, abeto y bayas",
+    "Box cuadrado grande de madera pino con cinta estampada verde",
+    "Tarjeta navideña personalizada"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-02-galletita-jengibre.jpg",
+     "w": 900,
+     "h": 1200,
+     "alt": "Galletita de Jengibre"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-04",
+   "slug": "bodega-navidena",
+   "nombre": "Bodega Navideña",
+   "grupo": "box",
+   "precio": 109,
+   "precioMax": 109,
+   "descripcion": "Jaba de pino con un set de accesorios para vino en forma de botella (no incluye vino), caja de Ferrero Rocher y un frasco AROMA a elección.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Set de accesorios para vino en estuche con forma de botella; no incluye vino",
+    "Caja dorada Ferrero Rocher de 4 unidades",
+    "Ramillete en saquito de yute con piña nevada, manzanita roja, abeto y bayas",
+    "Jaba mediana de madera pino con asas",
+    "Tarjeta navideña personalizada"
+   ],
+   "nota": "El estuche con forma de botella guarda accesorios para vino; no incluye vino.",
+   "imagenes": [
+    {
+     "src": "productos/box-04-bodega-navidena.jpg",
+     "w": 900,
+     "h": 1200,
+     "alt": "Bodega Navideña"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-03",
+   "slug": "brindis-chateau",
+   "nombre": "Brindis Château",
+   "grupo": "box",
+   "precio": 109,
+   "precioMax": 109,
+   "descripcion": "Portabotella de pino con un set de accesorios para vino en forma de botella (no incluye vino), bombones Ferrero Rocher y un frasco AROMA a elección.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Set de accesorios para vino en estuche con forma de botella; no incluye vino",
+    "3 bombones Ferrero Rocher",
+    "Bastón de caramelo en bolsita",
+    "Ramillete de abeto y bayas blancas",
+    "Rama de bayas rojas",
+    "Portabotella de madera pino con asa",
+    "Tarjeta personalizada"
+   ],
+   "nota": "El estuche con forma de botella guarda accesorios para vino; no incluye vino.",
+   "imagenes": [
+    {
+     "src": "productos/box-03-brindis-chateau.jpg",
+     "w": 900,
+     "h": 1200,
+     "alt": "Brindis Château"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-01",
+   "slug": "nieve-dorada",
+   "nombre": "Nieve Dorada",
+   "grupo": "box",
+   "precio": 109,
+   "precioMax": 109,
+   "descripcion": "Jaba grande de pino con taza de muñeco de nieve, chocolates Ferrero Rocher, frasquito de chocolates y un frasco AROMA a elección.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Taza de cerámica muñeco de nieve con sombrero negro y asa roja",
+    "Caja dorada Ferrero Rocher de 4 unidades",
+    "Frasquito de vidrio con tapa dorada y 4 chocolates pequeños",
+    "Ramillete en saquito de yute con rama nevada, piña y hojas doradas",
+    "Jaba grande de madera pino con asas",
+    "Tarjeta navideña personalizada"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-01-nieve-dorada.jpg",
+     "w": 449,
+     "h": 526,
+     "alt": "Nieve Dorada"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "box-05",
+   "slug": "luz-de-navidad",
+   "nombre": "Luz de Navidad",
+   "grupo": "box",
+   "precio": 119,
+   "precioMax": 119,
+   "descripcion": "Box hexagonal con arbolito iluminado, vaso de vidrio doble fondo, chocolates y un frasco AROMA a elección.",
+   "incluye": [
+    "Frasco AROMA de infusiones a elección",
+    "Vaso grande de vidrio borosilicato doble fondo",
+    "Piña decorativa",
+    "Caja dorada Ferrero Rocher de 4 unidades",
+    "Arbolito navideño nevado con estrella y luz",
+    "Cajita metálica de rayas verdes con moño rojo y 4 mini chocolates",
+    "Ramillete en saquito de yute con abeto, bayas blancas y rojas",
+    "Box hexagonal de madera pino con cinta estampada",
+    "Tarjeta navideña personalizada"
+   ],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/box-05-luz-de-navidad.jpg",
+     "w": 900,
+     "h": 1209,
+     "alt": "Luz de Navidad"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": true,
+   "opcionInicial": false,
+   "frasco": null
+  },
+  {
+   "id": "frasco-bosque-de-sabores",
+   "slug": "frasco-bosque-de-sabores",
+   "nombre": "Frasco Bosque de Sabores",
+   "grupo": "frasco",
+   "precio": 20,
+   "precioMax": 20,
+   "descripcion": "Frasco de vidrio con tapa de bambú y 10 bolsitas de 5 g de los 6 sabores: 2 Brisa de Frutos Rojos, 2 Tropical Dorado, 1 Abrazo Cítrico, 1 Armonía Natural, 2 Equilibrio Andino y 2 Esencia Roja.",
+   "incluye": [],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/frasco-bosque-de-sabores.jpg",
+     "w": 581,
+     "h": 780,
+     "alt": "Frasco Bosque de Sabores"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": false,
+   "opcionInicial": false,
+   "frasco": {
+    "familia": "Selección especial",
+    "color": "#2C4F86",
+    "desc": "Profunda y envolvente, con notas frescas y cálidas que se integran de forma armoniosa. Ideal para quienes buscan una experiencia sensorial más intensa.",
+    "filas": [
+     [
+      "Brisa de Frutos Rojos",
+      "2 bolsitas"
+     ],
+     [
+      "Tropical Dorado",
+      "2 bolsitas"
+     ],
+     [
+      "Abrazo Cítrico",
+      "1 bolsita"
+     ],
+     [
+      "Armonía Natural",
+      "1 bolsita"
+     ],
+     [
+      "Equilibrio Andino",
+      "2 bolsitas"
+     ],
+     [
+      "Esencia Roja",
+      "2 bolsitas"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "frasco-frutas-silvestres",
+   "slug": "frasco-frutas-silvestres",
+   "nombre": "Frasco Frutas Silvestres",
+   "grupo": "frasco",
+   "precio": 20,
+   "precioMax": 20,
+   "descripcion": "Frasco de vidrio con tapa de bambú y 10 bolsitas de 5 g: 4 Brisa de Frutos Rojos, 3 Tropical Dorado y 3 Abrazo Cítrico.",
+   "incluye": [],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/frasco-frutas-silvestres.jpg",
+     "w": 557,
+     "h": 746,
+     "alt": "Frasco Frutas Silvestres"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": false,
+   "opcionInicial": false,
+   "frasco": {
+    "familia": "Familia frutal",
+    "color": "#9A3B2E",
+    "desc": "Fresca y frutal, con un aroma dulce y natural que invita a disfrutarla con calma. Su sabor es equilibrado y suave.",
+    "filas": [
+     [
+      "Brisa de Frutos Rojos",
+      "4 bolsitas"
+     ],
+     [
+      "Tropical Dorado",
+      "3 bolsitas"
+     ],
+     [
+      "Abrazo Cítrico",
+      "3 bolsitas"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "frasco-hierbas-del-campo",
+   "slug": "frasco-hierbas-del-campo",
+   "nombre": "Frasco Hierbas del Campo",
+   "grupo": "frasco",
+   "precio": 20,
+   "precioMax": 20,
+   "descripcion": "Frasco de vidrio con tapa de bambú y 10 bolsitas de 5 g: 4 Armonía Natural, 3 Equilibrio Andino y 3 Esencia Roja.",
+   "incluye": [],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/frasco-hierbas-del-campo.jpg",
+     "w": 575,
+     "h": 770,
+     "alt": "Frasco Hierbas del Campo"
+    }
+   ],
+   "variantes": [],
+   "eligeFrasco": false,
+   "opcionInicial": false,
+   "frasco": {
+    "familia": "Familia herbal",
+    "color": "#2F6B3A",
+    "desc": "Suave y armoniosa, inspirada en la frescura de la naturaleza. Su aroma herbal es ideal para acompañar la rutina diaria.",
+    "filas": [
+     [
+      "Armonía Natural",
+      "4 bolsitas"
+     ],
+     [
+      "Equilibrio Andino",
+      "3 bolsitas"
+     ],
+     [
+      "Esencia Roja",
+      "3 bolsitas"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "doypack",
+   "slug": null,
+   "nombre": "Doypack",
+   "grupo": "doypack",
+   "precio": 15,
+   "precioMax": 15,
+   "descripcion": "10 bolsitas de 5 g de un mismo sabor, en bolsa kraft con ventana y cierre zip.",
+   "incluye": [],
+   "nota": "",
+   "imagenes": [
+    {
+     "src": "productos/doypacks.jpg",
+     "w": 896,
+     "h": 1195,
+     "alt": "Doypacks AROMA"
+    }
+   ],
+   "variantes": [
+    {
+     "nombre": "Brisa de Frutos Rojos",
+     "precio": 15,
+     "imagen": 0
+    },
+    {
+     "nombre": "Tropical Dorado",
+     "precio": 15,
+     "imagen": 0
+    },
+    {
+     "nombre": "Abrazo Cítrico",
+     "precio": 15,
+     "imagen": 0
+    },
+    {
+     "nombre": "Armonía Natural",
+     "precio": 15,
+     "imagen": 0
+    },
+    {
+     "nombre": "Equilibrio Andino",
+     "precio": 15,
+     "imagen": 0
+    },
+    {
+     "nombre": "Esencia Roja",
+     "precio": 15,
+     "imagen": 0
+    }
+   ],
+   "eligeFrasco": false,
+   "opcionInicial": false,
+   "frasco": null
+  }
+ ],
+ "sabores": [
+  {
+   "nombre": "Brisa de Frutos Rojos",
+   "linea": "Frutas Silvestres",
+   "frase": "Una pausa llena de naturaleza.",
+   "descripcion": "Una delicada combinación de cereza, arándano y fresa. La canela y el clavo aportan notas cálidas y especiadas.",
+   "colorFondo": "#F6DEDC",
+   "colorTexto": "#8E2A2A",
+   "sticker": {
+    "src": "sabores/sticker-brisa.png",
+    "w": 595,
+    "h": 593
+   },
+   "ingredientes": [
+    {
+     "nombre": "Cereza",
+     "src": "sabores/ing-cereza.png",
+     "w": 190,
+     "h": 190
+    },
+    {
+     "nombre": "Arándano",
+     "src": "sabores/ing-arandano.png",
+     "w": 190,
+     "h": 190
+    },
+    {
+     "nombre": "Fresa",
+     "src": "sabores/ing-fresa.png",
+     "w": 191,
+     "h": 190
+    },
+    {
+     "nombre": "Canela",
+     "src": "sabores/ing-canela.png",
+     "w": 191,
+     "h": 190
+    },
+    {
+     "nombre": "Clavo",
+     "src": "sabores/ing-clavo.png",
+     "w": 190,
+     "h": 190
+    }
+   ]
+  },
+  {
+   "nombre": "Tropical Dorado",
+   "linea": "Frutas Silvestres",
+   "frase": "Un estallido de sol en cada sorbo.",
+   "descripcion": "La jugosa dulzura del mango y la piña se fusiona con la vibrante naranja y el toque dorado de la cúrcuma.",
+   "colorFondo": "#FBEBC4",
+   "colorTexto": "#7A5200",
+   "sticker": {
+    "src": "sabores/sticker-tropical.png",
+    "w": 595,
+    "h": 593
+   },
+   "ingredientes": [
+    {
+     "nombre": "Piña",
+     "src": "sabores/ing-pina.png",
+     "w": 191,
+     "h": 191
+    },
+    {
+     "nombre": "Mango",
+     "src": "sabores/ing-mango.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Naranja",
+     "src": "sabores/ing-naranja.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Cúrcuma",
+     "src": "sabores/ing-curcuma.png",
+     "w": 190,
+     "h": 190
+    }
+   ]
+  },
+  {
+   "nombre": "Abrazo Cítrico",
+   "linea": "Frutas Silvestres",
+   "frase": "Un refugio de calidez.",
+   "descripcion": "La frescura de la naranja y la chispa del limón se abrazan con la dulzura de la manzana y el toque especiado del kión.",
+   "colorFondo": "#E4EFD3",
+   "colorTexto": "#3F6212",
+   "sticker": {
+    "src": "sabores/sticker-abrazo.png",
+    "w": 595,
+    "h": 593
+   },
+   "ingredientes": [
+    {
+     "nombre": "Naranja",
+     "src": "sabores/ing-naranja.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Limón",
+     "src": "sabores/ing-limon.png",
+     "w": 191,
+     "h": 191
+    },
+    {
+     "nombre": "Manzana",
+     "src": "sabores/ing-manzana.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Kión",
+     "src": "sabores/ing-kion.png",
+     "w": 190,
+     "h": 190
+    }
+   ]
+  },
+  {
+   "nombre": "Armonía Natural",
+   "linea": "Hierbas del Campo",
+   "frase": "El equilibrio perfecto entre lo frutal y lo especiado.",
+   "descripcion": "La frescura cítrica de la hierba luisa y la dulzura de la manzana y la piña se entrelazan con la canela y el clavo.",
+   "colorFondo": "#E3E8DD",
+   "colorTexto": "#3E5236",
+   "sticker": {
+    "src": "sabores/sticker-armonia.png",
+    "w": 595,
+    "h": 593
+   },
+   "ingredientes": [
+    {
+     "nombre": "Hierba luisa",
+     "src": "sabores/ing-hierba-luisa.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Piña",
+     "src": "sabores/ing-pina.png",
+     "w": 191,
+     "h": 191
+    },
+    {
+     "nombre": "Manzana",
+     "src": "sabores/ing-manzana.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Canela",
+     "src": "sabores/ing-canela.png",
+     "w": 191,
+     "h": 190
+    },
+    {
+     "nombre": "Clavo",
+     "src": "sabores/ing-clavo.png",
+     "w": 190,
+     "h": 190
+    }
+   ]
+  },
+  {
+   "nombre": "Equilibrio Andino",
+   "linea": "Hierbas del Campo",
+   "frase": "La esencia pura de los Andes en tu taza.",
+   "descripcion": "La tradición herbal del cedrón y la muña, de aroma mentolado, con la chispa del limón y el toque dorado de la cúrcuma.",
+   "colorFondo": "#EADBCB",
+   "colorTexto": "#5E4027",
+   "sticker": {
+    "src": "sabores/sticker-equilibrio.png",
+    "w": 595,
+    "h": 593
+   },
+   "ingredientes": [
+    {
+     "nombre": "Cedrón",
+     "src": "sabores/ing-cedron.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Muña",
+     "src": "sabores/ing-muna.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Limón",
+     "src": "sabores/ing-limon.png",
+     "w": 191,
+     "h": 191
+    },
+    {
+     "nombre": "Cúrcuma",
+     "src": "sabores/ing-curcuma.png",
+     "w": 190,
+     "h": 190
+    }
+   ]
+  },
+  {
+   "nombre": "Esencia Roja",
+   "linea": "Hierbas del Campo",
+   "frase": "Pasión y energía en una taza.",
+   "descripcion": "El carácter del hibisco se une al brillo de la naranja, realzado por el calor de la canela y el clavo.",
+   "colorFondo": "#F2DCDF",
+   "colorTexto": "#8A2E45",
+   "sticker": {
+    "src": "sabores/sticker-esencia.png",
+    "w": 595,
+    "h": 593
+   },
+   "ingredientes": [
+    {
+     "nombre": "Hibisco",
+     "src": "sabores/ing-hibisco.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Naranja",
+     "src": "sabores/ing-naranja.png",
+     "w": 190,
+     "h": 191
+    },
+    {
+     "nombre": "Canela",
+     "src": "sabores/ing-canela.png",
+     "w": 191,
+     "h": 190
+    },
+    {
+     "nombre": "Clavo",
+     "src": "sabores/ing-clavo.png",
+     "w": 190,
+     "h": 190
+    }
+   ]
+  }
+ ],
+ "tarjetas": [
+  {
+   "modelo": 1,
+   "src": "tarjetas/postal-interior.jpg",
+   "w": 1100,
+   "h": 780
+  },
+  {
+   "modelo": 2,
+   "src": "tarjetas/doodle.jpg",
+   "w": 1100,
+   "h": 780
+  },
+  {
+   "modelo": 3,
+   "src": "tarjetas/estrellas.jpg",
+   "w": 1100,
+   "h": 780
+  },
+  {
+   "modelo": 4,
+   "src": "tarjetas/guirnalda-verde.jpg",
+   "w": 582,
+   "h": 402
+  },
+  {
+   "modelo": 5,
+   "src": "tarjetas/flores.jpg",
+   "w": 1100,
+   "h": 1100
+  },
+  {
+   "modelo": 6,
+   "src": "tarjetas/luces.jpg",
+   "w": 611,
+   "h": 815
+  }
+ ],
+ "fotos": {
+  "nosotros": {
+   "src": "nosotros.jpg",
+   "w": 979,
+   "h": 1200
+  },
+  "navidad": {
+   "src": "fondo-navidad.jpg",
+   "w": 1396,
+   "h": 1095
+  },
+  "logo": {
+   "src": "logo.png",
+   "w": 829,
+   "h": 293
+  },
+  "logoBlanco": {
+   "src": "logo-blanco.png",
+   "w": 829,
+   "h": 293
+  },
+  "frascos": {
+   "src": "fondo-frascos.jpg",
+   "w": 1322,
+   "h": 1197
+  }
+ },
+ "preparacion": {
+  "reposo": "5 a 8 minutos",
+  "consumo": "Entre 3 y 6 meses, según el sabor"
+ }
+}

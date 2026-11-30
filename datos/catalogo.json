@@ -945,37 +945,67 @@
    "modelo": 1,
    "src": "tarjetas/postal-interior.jpg",
    "w": 1100,
-   "h": 780
+   "h": 780,
+   "mini": {
+    "src": "tarjetas/mini-postal-interior.jpg",
+    "w": 360,
+    "h": 255
+   }
   },
   {
    "modelo": 2,
    "src": "tarjetas/doodle.jpg",
    "w": 1100,
-   "h": 780
+   "h": 780,
+   "mini": {
+    "src": "tarjetas/mini-doodle.jpg",
+    "w": 360,
+    "h": 255
+   }
   },
   {
    "modelo": 3,
    "src": "tarjetas/estrellas.jpg",
    "w": 1100,
-   "h": 780
+   "h": 780,
+   "mini": {
+    "src": "tarjetas/mini-estrellas.jpg",
+    "w": 360,
+    "h": 255
+   }
   },
   {
    "modelo": 4,
    "src": "tarjetas/guirnalda-verde.jpg",
    "w": 582,
-   "h": 402
+   "h": 402,
+   "mini": {
+    "src": "tarjetas/mini-guirnalda-verde.jpg",
+    "w": 360,
+    "h": 249
+   }
   },
   {
    "modelo": 5,
    "src": "tarjetas/flores.jpg",
    "w": 1100,
-   "h": 1100
+   "h": 1100,
+   "mini": {
+    "src": "tarjetas/mini-flores.jpg",
+    "w": 360,
+    "h": 360
+   }
   },
   {
    "modelo": 6,
    "src": "tarjetas/luces.jpg",
    "w": 611,
-   "h": 815
+   "h": 815,
+   "mini": {
+    "src": "tarjetas/mini-luces.jpg",
+    "w": 270,
+    "h": 360
+   }
   }
  ],
  "fotos": {

@@ -74,7 +74,16 @@
   }
 
   // ---------- Carrito ----------
-  const clave = (i) => [i.id, i.variante || '', i.frasco || ''].join('|');
+  const clave = (i) => [i.id, i.variante || '', i.frasco || '', i.tarjeta || ''].join('|');
+  const tarjetaValida = (t) => (/^Modelo [1-9]$/.test(t || '') ? t : '');
+  // Texto de opciones de una línea del pedido: «(frasco X, tarjeta modelo 3)»
+  const detalleLinea = (frasco, tarjeta, conTarjeta) => {
+    const partes = [];
+    if (frasco) partes.push('frasco ' + frasco);
+    if (tarjeta) partes.push('tarjeta ' + tarjeta.toLowerCase());
+    else if (conTarjeta) partes.push('tarjeta por elegir');
+    return partes.length ? ` (${partes.join(', ')})` : '';
+  };
   function carrito() {
     try {
       const c = JSON.parse(leer(CLAVE_CARRITO) || '[]');
@@ -82,7 +91,7 @@
     } catch (e) { return []; }
   }
   function guardar(c) {
-    escribir(CLAVE_CARRITO, JSON.stringify(c.map((i) => ({ id: i.id, variante: i.variante || '', frasco: i.frasco || '', cantidad: Math.min(MAX, i.cantidad) }))));
+    escribir(CLAVE_CARRITO, JSON.stringify(c.map((i) => ({ id: i.id, variante: i.variante || '', frasco: i.frasco || '', tarjeta: tarjetaValida(i.tarjeta), cantidad: Math.min(MAX, i.cantidad) }))));
     contador();
   }
   function contador() {
@@ -144,8 +153,9 @@
     const seleccion = () => {
       const v = form.querySelector('input[name="variante"]:checked');
       const f = form.querySelector('input[name="frasco"]:checked');
+      const t = form.querySelector('input[name="tarjeta"]:checked');
       const n = Math.max(1, Math.min(MAX, parseInt(cantidad.value, 10) || 1));
-      return { variante: v ? v.value : '', frasco: f ? f.value : '', cantidad: n, precio: v ? Number(v.dataset.precio) : prod.precio, fotoVariante: v ? v.dataset.foto : null };
+      return { variante: v ? v.value : '', frasco: f ? f.value : '', tarjeta: t ? t.value : '', cantidad: n, precio: v ? Number(v.dataset.precio) : prod.precio, fotoVariante: v ? v.dataset.foto : null };
     };
     const mostrarFoto = (i) => {
       const m = miniaturas.find((x) => x.dataset.foto === String(i));
@@ -158,7 +168,8 @@
       const s = seleccion();
       if (precioEl) precioEl.textContent = soles(s.precio);
       const partes = [prod.nombre, s.variante].filter(Boolean).join(' – ');
-      const texto = `Hola, AROMA. Quisiera pedir:\n• ${s.cantidad} × ${partes}${s.frasco ? ` (frasco ${s.frasco})` : ''} – ${soles(s.precio * s.cantidad)}\n\n¿Está disponible?`;
+      const conTarjeta = !!form.querySelector('input[name="tarjeta"]');
+      const texto = `Hola, AROMA. Quisiera pedir:\n• ${s.cantidad} × ${partes}${detalleLinea(s.frasco, s.tarjeta, conTarjeta)} – ${soles(s.precio * s.cantidad)}\n\n¿Está disponible?`;
       if (pedirAhora) pedirAhora.href = enlaceWa(texto);
     };
     miniaturas.forEach((m) => m.addEventListener('click', () => mostrarFoto(m.dataset.foto)));
@@ -173,7 +184,7 @@
       e.preventDefault();
       const s = seleccion();
       cantidad.value = s.cantidad;
-      agregar({ id: prod.id, variante: s.variante, frasco: s.frasco, cantidad: s.cantidad });
+      agregar({ id: prod.id, variante: s.variante, frasco: s.frasco, tarjeta: s.tarjeta, cantidad: s.cantidad });
       avisar(`Agregaste ${s.cantidad} × ${prod.nombre}${s.variante ? ' (' + s.variante + ')' : ''} al carrito.`);
       evento('add_to_cart', datoProducto(prod.id, prod.nombre, s.precio, s.variante, s.cantidad));
     });
@@ -199,7 +210,7 @@
       if (!p) return null;
       const v = i.variante ? p.variantes[i.variante] : null;
       if (i.variante && !v) return null;
-      return { ...i, nombre: p.nombre, precio: v ? v.precio : p.precio, img: v ? v.img : p.img, url: p.url, box: p.box };
+      return { ...i, tarjeta: p.box ? tarjetaValida(i.tarjeta) : '', nombre: p.nombre, precio: v ? v.precio : p.precio, img: v ? v.img : p.img, url: (v && v.url) || p.url, box: p.box };
     };
     const lineas = () => carrito().map(detalle).filter(Boolean);
 
@@ -210,9 +221,9 @@
       const filas = ['Hola, AROMA. Quiero hacer este pedido:', ''];
       ls.forEach((l) => {
         const nombre = [l.nombre, l.variante].filter(Boolean).join(' – ');
-        filas.push(`• ${l.cantidad} × ${nombre}${l.frasco ? ` (frasco ${l.frasco})` : ''} – ${soles(l.precio * l.cantidad)}`);
+        filas.push(`• ${l.cantidad} × ${nombre}${detalleLinea(l.frasco, l.tarjeta, l.box)} – ${soles(l.precio * l.cantidad)}`);
       });
-      filas.push('', `Total referencial: ${soles(total)} (sin delivery)`);
+      filas.push('', `Total referencial: ${soles(total)} (coordinar delivery)`);
       const extra = [];
       if (dato('nombre')) extra.push('Nombre: ' + dato('nombre'));
       if (dato('distrito')) extra.push('Distrito: ' + dato('distrito'));
@@ -221,7 +232,6 @@
         extra.push('Fecha deseada: ' + (d && m && a ? `${d}/${m}/${a}` : dato('fecha')));
       }
       const hayBox = ls.some((l) => l.box);
-      if (hayBox && dato('tarjeta')) extra.push('Tarjeta: ' + dato('tarjeta'));
       if (hayBox && dato('dedicatoria')) extra.push('Dedicatoria: ' + dato('dedicatoria'));
       if (ls.some((l) => l.id === 'box-06') && dato('inicial')) extra.push('Inicial para la taza: ' + dato('inicial').toUpperCase());
       if (extra.length) filas.push('', ...extra);
@@ -247,7 +257,7 @@
       const ls = lineas();
       // Limpia del carrito los productos que ya no existen en el catálogo
       const guardados = carrito();
-      if (guardados.length !== ls.length) guardar(ls.map(({ id, variante, frasco, cantidad }) => ({ id, variante, frasco, cantidad })));
+      if (guardados.length !== ls.length) guardar(ls.map(({ id, variante, frasco, tarjeta, cantidad }) => ({ id, variante, frasco, tarjeta, cantidad })));
       vacio.hidden = ls.length > 0;
       caja.hidden = ls.length === 0;
       lista.textContent = '';
@@ -270,7 +280,7 @@
         cab.append(a, quitar);
         const op = document.createElement('span');
         op.className = 'item-opciones';
-        op.textContent = [l.variante, l.frasco ? 'Frasco ' + l.frasco : ''].filter(Boolean).join(' · ') || soles(l.precio) + ' c/u';
+        op.textContent = [l.variante, l.frasco ? 'Frasco ' + l.frasco : '', l.box ? (l.tarjeta ? 'Tarjeta ' + l.tarjeta.toLowerCase() : 'Tarjeta por elegir') : ''].filter(Boolean).join(' · ') || soles(l.precio) + ' c/u';
         const pie = document.createElement('div');
         pie.className = 'item-pie';
         const cant = document.createElement('div');

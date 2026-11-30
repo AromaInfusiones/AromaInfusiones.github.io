@@ -32,7 +32,11 @@ const FRASCOS_OPCION = ['Frutas Silvestres', 'Hierbas del Campo', 'Bosque de Sab
 
 const productos = cat.productos;
 const porGrupo = (g) => productos.filter((p) => p.grupo === g);
-const urlProducto = (p) => (p.grupo === 'doypack' ? 'doypacks/' : `producto/${p.slug}/`);
+const urlProducto = (p) => p.url || (p.grupo === 'doypack' ? 'doypacks/' : `producto/${p.slug}/`);
+// Página de detalle de cada sabor en doypack (ej. producto/doypack-brisa-de-frutos-rojos/)
+const urlSabor = (nombre) => 'producto/doypack-' + nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/';
+// Boxes y detalles que incluyen tarjeta navideña: el cliente elige el modelo con imágenes
+const llevaTarjeta = (x) => x.incluye.some((t) => /tarjeta/i.test(t));
 const variantesTexto = (p) => p.variantes.map((v, i) => (i ? v.nombre.charAt(0).toLowerCase() + v.nombre.slice(1) : v.nombre)).join(' o ');
 
 // ---------- Íconos ----------
@@ -167,7 +171,7 @@ ${GA4 ? `<div class="aviso-cookies" data-aviso-cookies hidden role="region" aria
 const img = (p, im, { clase = '', lazy = true, alt } = {}) =>
   `<img${clase ? ` class="${clase}"` : ''} src="${p}img/${im.src}" alt="${esc(alt ?? im.alt ?? '')}" width="${im.w}" height="${im.h}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
 
-const tarjetaProducto = (p, x) => `<a class="tarjeta-producto" href="${p}${urlProducto(x)}">
+const tarjetaProducto = (p, x) => `<a class="tarjeta-producto${x.clase ? ' ' + x.clase : ''}" href="${p}${urlProducto(x)}">
   <div class="tarjeta-foto">${img(p, x.imagenes[0])}${x.variantes.length && x.grupo !== 'doypack' ? `<span class="etiqueta">${esc(variantesTexto(x))}</span>` : ''}</div>
   <div class="tarjeta-texto">
     <h3>${esc(x.nombre)}</h3>
@@ -368,7 +372,10 @@ const filaSabor = (p, s) => `<article class="sabor">
     <p class="sabor-frase" style="color: ${s.colorTexto}">${esc(s.frase)}</p>
     <p>${esc(s.descripcion)}</p>
     <ul class="ingredientes">${s.ingredientes.map((i) => `<li><img src="${p}img/${i.src}" alt="" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><span>${esc(i.nombre)}</span></li>`).join('')}</ul>
-    <button type="button" class="boton contorno" data-agregar="doypack" data-variante="${esc(s.nombre)}">Agregar doypack · ${soles(doypack.precio)}</button>
+    <div class="acciones">
+      <button type="button" class="boton contorno" data-agregar="doypack" data-variante="${esc(s.nombre)}">Agregar doypack · ${soles(doypack.precio)}</button>
+      <a class="boton contorno" href="${p}${urlSabor(s.nombre)}">Ver detalle</a>
+    </div>
   </div>
 </article>`;
 pagina({
@@ -551,6 +558,10 @@ for (const x of productos.filter((y) => y.slug)) {
       <form class="opciones" data-producto='${esc(JSON.stringify(datosProducto))}'>
         ${x.variantes.length ? `<fieldset><legend>Presentación</legend><div class="pildoras">${x.variantes.map((v, i) => `<label class="pildora"><input type="radio" name="variante" value="${esc(v.nombre)}" data-precio="${v.precio}" data-foto="${v.imagen}"${i ? '' : ' checked'}><span>${esc(v.nombre)}${x.precio !== x.precioMax ? ` · ${soles(v.precio)}` : ''}</span></label>`).join('')}</div></fieldset>` : ''}
         ${x.eligeFrasco ? `<fieldset><legend>Frasco que va dentro</legend><div class="pildoras">${FRASCOS_OPCION.map((f, i) => `<label class="pildora"><input type="radio" name="frasco" value="${f}"${i ? '' : ' checked'}><span>${f}</span></label>`).join('')}</div></fieldset>` : ''}
+        ${llevaTarjeta(x) ? `<fieldset class="elige-tarjeta"><legend>Tarjeta navideña <small>(incluida)</small></legend>
+          <p class="nota">Elige el modelo; la dedicatoria la escribes al enviar el pedido.</p>
+          <div class="tarjetas-opcion">${cat.tarjetas.map((t) => `<label class="opcion-tarjeta"><input type="radio" name="tarjeta" value="Modelo ${t.modelo}"><span><img src="${p}img/${t.mini.src}" alt="Tarjeta navideña modelo ${t.modelo}" width="${t.mini.w}" height="${t.mini.h}" loading="lazy" decoding="async"><b>Modelo ${t.modelo}</b></span></label>`).join('')}</div>
+        </fieldset>` : ''}
         <div class="cantidad-fila">
           <label for="cantidad">Cantidad</label>
           <div class="cantidad" data-cantidad>
@@ -568,7 +579,7 @@ for (const x of productos.filter((y) => y.slug)) {
         <li>${icono('listo', 20)}<span>Te confirmamos disponibilidad y fecha de entrega por WhatsApp.</span></li>
         <li>${icono('camion', 20)}<span>Delivery a distritos seleccionados de Lima; el costo se coordina por WhatsApp.</span></li>
         <li>${icono('billetera', 20)}<span>Pago con Yape o Plin.</span></li>
-        ${x.grupo === 'box' || x.grupo === 'detalle' && x.eligeFrasco ? `<li>${icono('tarjeta', 20)}<span>Incluye tarjeta personalizada: <a href="${p}navidad/#tarjetas">mira los modelos</a>.</span></li>` : ''}
+        ${llevaTarjeta(x) ? `<li>${icono('tarjeta', 20)}<span>Incluye tarjeta navideña con tu dedicatoria.</span></li>` : ''}
       </ul>
     </div>
   </div>
@@ -582,10 +593,89 @@ for (const x of productos.filter((y) => y.slug)) {
   });
 }
 
+// ---------- Doypacks: una página de detalle por sabor ----------
+for (const sb of cat.sabores) {
+  const ruta = urlSabor(sb.nombre);
+  const nombre = 'Doypack ' + sb.nombre;
+  const [largo, vieneEn] = SABOR_PREPARAR[sb.nombre] || [sb.descripcion, ''];
+  const fotos = [{ ...doypack.imagenes[0], alt: 'Doypacks AROMA' }, { ...sb.sticker, alt: 'Etiqueta ' + sb.nombre }];
+  const otrosSabores = cat.sabores.filter((o) => o.nombre !== sb.nombre).map((o) => ({
+    url: urlSabor(o.nombre), clase: 'con-sticker', nombre: 'Doypack ' + o.nombre, descripcion: o.frase,
+    precio: doypack.precio, precioMax: doypack.precio, variantes: [], grupo: 'sabor', imagenes: [{ ...o.sticker, alt: 'Etiqueta ' + o.nombre }]
+  }));
+  const datosProducto = { id: 'doypack', nombre: 'Doypack', precio: doypack.precio };
+  pagina({
+    ruta, activo: 'doypacks/', titulo: `${nombre} · ${soles(doypack.precio)}`,
+    descripcion: `${sb.frase} ${sb.descripcion} Doypack de 10 bolsitas de 5 g.`, imagenOg: 'img/' + doypack.imagenes[0].src,
+    datos: [{
+      '@context': 'https://schema.org', '@type': 'Product', name: nombre, description: largo,
+      image: fotos.map((im) => (URL_SITIO ? absoluta('img/' + im.src) : 'img/' + im.src)),
+      brand: { '@type': 'Brand', name: 'AROMA' },
+      offers: { '@type': 'Offer', price: doypack.precio.toFixed(2), priceCurrency: 'PEN', ...(URL_SITIO ? { url: absoluta(ruta) } : {}) }
+    }],
+    cuerpo: (p) => `<div class="contenedor">
+  <nav class="migas" aria-label="Ruta"><a href="${p}">Inicio</a><span aria-hidden="true">/</span><a href="${p}doypacks/">Doypacks</a><span aria-hidden="true">/</span><span aria-current="page">${esc(sb.nombre)}</span></nav>
+  <div class="producto">
+    <div class="galeria" data-galeria>
+      <div class="galeria-principal">${img(p, fotos[0], { clase: 'foto-principal', lazy: false })}</div>
+      <div class="miniaturas">${fotos.map((im, i) => `<button type="button" class="miniatura"${i ? '' : ' aria-current="true"'} data-foto="${i}" data-src="${p}img/${im.src}" data-alt="${esc(im.alt)}" aria-label="Ver foto: ${esc(im.alt)}">${img(p, im, { alt: '' })}</button>`).join('')}</div>
+    </div>
+    <div class="producto-info">
+      <span class="antetitulo">Doypack · Línea ${esc(sb.linea)}</span>
+      <h1 class="manuscrita" style="color: ${sb.colorTexto}">${esc(sb.nombre)}</h1>
+      <p class="precio grande" data-precio>${soles(doypack.precio)}</p>
+      <p class="sabor-frase" style="color: ${sb.colorTexto}">${esc(sb.frase)}</p>
+      <p class="descripcion">${esc(largo)}</p>
+      <div class="prep-ingredientes">
+        <span class="prep-etiqueta">Ingredientes deshidratados</span>
+        <ul>${sb.ingredientes.map((i) => `<li><img src="${p}img/${i.src}" alt="" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><span>${esc(i.nombre)}</span></li>`).join('')}</ul>
+      </div>
+      <form class="opciones" data-producto='${esc(JSON.stringify(datosProducto))}'>
+        <input type="radio" name="variante" value="${esc(sb.nombre)}" data-precio="${doypack.precio}" checked hidden>
+        <div class="cantidad-fila">
+          <label for="cantidad">Cantidad</label>
+          <div class="cantidad" data-cantidad>
+            <button type="button" data-menos aria-label="Quitar uno">−</button>
+            <input id="cantidad" name="cantidad" type="number" inputmode="numeric" min="1" max="20" value="1">
+            <button type="button" data-mas aria-label="Agregar uno">+</button>
+          </div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="boton">Agregar al carrito</button>
+          <a class="boton contorno" data-pedir-ahora data-ubicacion="producto" href="${waEnlace(`Hola, AROMA. Quisiera pedir: ${nombre}.`)}" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      </form>
+      <ul class="datos-pedido">
+        <li>${icono('listo', 20)}<span>Te confirmamos disponibilidad y fecha de entrega por WhatsApp.</span></li>
+        <li>${icono('camion', 20)}<span>Delivery a distritos seleccionados de Lima; el costo se coordina por WhatsApp.</span></li>
+        <li>${icono('billetera', 20)}<span>Pago con Yape o Plin.</span></li>
+      </ul>
+    </div>
+  </div>
+  <section class="bloque-incluye">
+    <h2>Qué trae</h2>
+    <ul><li>10 bolsitas de 5 g de ${esc(sb.nombre)}</li><li>Doypack kraft con ventana y cierre zip</li></ul>
+    <div class="prep-medidas">
+      <div><b>200 ml</b><span>de agua</span></div>
+      <div><b>95 °C</b><span>recién hervida</span></div>
+      <div><b>5 a 8 min</b><span>de reposo</span></div>
+    </div>
+    ${vieneEn ? `<p class="nota"><b>También viene en:</b> ${esc(vieneEn)} <a href="${p}como-preparar/">Cómo prepararla</a>.</p>` : ''}
+  </section>
+  <section class="seccion-otros">
+    <h2>Otros sabores</h2>
+    ${rejilla(p, otrosSabores)}
+  </section>
+</div>`
+  });
+}
+
 // ---------- Carrito ----------
 const catalogoCarrito = Object.fromEntries(productos.map((x) => [x.id, {
-  nombre: x.nombre, precio: x.precio, url: urlProducto(x), img: 'img/' + x.imagenes[0].src, box: x.eligeFrasco,
-  variantes: Object.fromEntries(x.variantes.map((v) => [v.nombre, { precio: v.precio, img: 'img/' + x.imagenes[v.imagen].src }]))
+  nombre: x.nombre, precio: x.precio, url: urlProducto(x), img: 'img/' + x.imagenes[0].src, box: llevaTarjeta(x),
+  variantes: Object.fromEntries(x.variantes.map((v) => [v.nombre, {
+    precio: v.precio, img: 'img/' + x.imagenes[v.imagen].src, ...(x.grupo === 'doypack' ? { url: urlSabor(v.nombre) } : {})
+  }]))
 }]));
 pagina({
   ruta: 'carrito/', activo: null, titulo: 'Tu pedido', sinIndice: true,
@@ -614,9 +704,7 @@ pagina({
         <label>Distrito de entrega<input name="distrito" maxlength="60" autocomplete="off"></label>
         <label>Fecha deseada<input name="fecha" type="date"></label>
         <div data-solo-boxes hidden>
-          <label>Modelo de tarjeta<select name="tarjeta"><option value="">Sin preferencia</option>${cat.tarjetas.map((t) => `<option>Modelo ${t.modelo}</option>`).join('')}</select></label>
-          <a class="enlace pequeno" href="${p}navidad/#tarjetas">Ver los modelos</a>
-          <label>Dedicatoria<textarea name="dedicatoria" maxlength="300" rows="3" autocomplete="off"></textarea></label>
+          <label>Dedicatoria para la tarjeta<textarea name="dedicatoria" maxlength="300" rows="3" autocomplete="off"></textarea></label>
         </div>
         <div data-solo-inicial hidden>
           <label>Inicial para la taza de Mi Inicial Navideña <small>(según disponibilidad)</small><input name="inicial" maxlength="2" autocomplete="off"></label>

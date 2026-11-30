@@ -344,6 +344,26 @@ small { font-size: 0.85em; }
   .bloque-incluye > ul:not(.filas-frasco) { grid-template-columns: 1fr 1fr; }
 }
 
+/* Elegir tarjeta navideña en la página del box */
+.elige-tarjeta .nota { margin-bottom: 10px; }
+.tarjetas-opcion { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.opcion-tarjeta { position: relative; }
+.opcion-tarjeta input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opcion-tarjeta span { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; padding: 8px; border: 1.5px solid #CDBBA3; border-radius: 14px; background: var(--blanco); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.opcion-tarjeta img { width: 100%; height: 96px; object-fit: contain; }
+.opcion-tarjeta b { font-size: 0.9rem; font-weight: 600; }
+.opcion-tarjeta:hover span { border-color: var(--verde); }
+.opcion-tarjeta input:checked + span { border-color: var(--verde); box-shadow: inset 0 0 0 2px var(--verde); background: #EEF4EF; }
+.opcion-tarjeta input:checked + span b { color: var(--verde); }
+.opcion-tarjeta input:focus-visible + span { outline: 3px solid var(--verde); outline-offset: 3px; }
+@media (min-width: 1300px) { .opcion-tarjeta img { height: 112px; } }
+
+/* Detalle de cada doypack */
+.producto-info h1.manuscrita { font-weight: 400; }
+.producto-info .prep-ingredientes { margin-top: 4px; }
+.bloque-incluye .prep-medidas { max-width: 560px; }
+.tarjeta-producto.con-sticker .tarjeta-foto img { object-fit: contain; padding: 18px; }
+
 /* Carrito */
 .carrito-pagina { padding-block: 40px 80px; display: flex; flex-direction: column; gap: 28px; }
 .carrito-vacio { display: flex; flex-direction: column; gap: 14px; padding: 32px; border-radius: 22px; background: var(--crema-claro); }

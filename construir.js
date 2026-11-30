@@ -152,7 +152,8 @@ ${cuerpo(p)}
     </div>
   </div>
   <div class="contenedor pie-legal">
-    <span>© 2026 AROMA · Precios en soles para la campaña Navidad 2026. Stock limitado.</span>
+    <span>© 2026 AROMA. Todos los derechos reservados: fotos, textos y logo de AROMA.</span>
+    <span>Precios en soles para la campaña Navidad 2026. Stock limitado.</span>
     ${GA4 ? '<button type="button" class="enlace" data-cookies-abrir>Preferencias de cookies</button>' : ''}
   </div>
 </footer>

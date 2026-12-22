@@ -206,7 +206,7 @@ small { font-size: 0.85em; }
 .filas-frasco li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--borde); }
 .filas-frasco li span:last-child { color: var(--texto-suave); white-space: nowrap; }
 .compra-rapida { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 8px; }
-@media (min-width: 860px) { .frasco { grid-template-columns: 5fr 6fr; gap: 80px; } .frasco:nth-child(even) .frasco-foto { order: 2; } }
+@media (min-width: 860px) { .frasco { grid-template-columns: 5fr 6fr; gap: 80px; align-items: start; } .frasco-foto { position: sticky; top: 120px; } .frasco:nth-child(even) .frasco-foto { order: 2; } }
 
 /* Doypacks y sabores */
 .doypack { display: grid; gap: 32px; align-items: center; }
@@ -229,8 +229,25 @@ small { font-size: 0.85em; }
 .sabor-frase { font-style: italic; font-weight: 500; }
 .sabor-texto > p:not(.sabor-frase) { color: #5A4A3E; }
 .ingredientes { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-.ingredientes li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 90px; font-size: 0.9rem; text-align: center; line-height: 1.25; }
-.ingredientes img { width: 66px; height: 66px; }
+.ingredientes li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100px; font-size: 0.9rem; text-align: center; line-height: 1.25; }
+.ingredientes img { width: 78px; height: 78px; }
+.etiqueta-contenido { display: block; margin-top: 6px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ladrillo); }
+.sabor-datos { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.95rem; color: #5A4A3E; }
+.sabor-datos b { color: var(--cafe); font-weight: 600; }
+/* Qué trae un frasco: sello, cantidad e ingredientes de cada sabor */
+.contenido-frasco { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--borde); }
+.contenido-frasco > li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--borde); }
+.mini-sello { width: 76px; height: 76px; }
+.cf-texto { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cf-nombre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.cf-nombre a { font-family: var(--manuscrita); font-size: 1.35rem; text-decoration: none; }
+.cf-nombre a:hover { text-decoration: underline; }
+.cf-cant { flex: none; padding: 2px 12px; border: 1.5px solid var(--verde); border-radius: 999px; color: var(--verde); font-size: 0.9rem; font-weight: 600; }
+.ing-mini { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.ing-mini li { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 0.78rem; line-height: 1.15; text-align: center; color: #5A4A3E; }
+.ing-mini img { width: 50px; height: 50px; }
+.bloque-incluye .contenido-frasco { border-top: 0; }
+@media (max-width: 520px) { .ingredientes { gap: 10px 6px; } .ingredientes li { width: 76px; font-size: 0.82rem; } .ingredientes img { width: 62px; height: 62px; } .contenido-frasco > li { grid-template-columns: 58px 1fr; gap: 12px; } .mini-sello { width: 58px; height: 58px; } .ing-mini li { width: 56px; } .ing-mini img { width: 44px; height: 44px; } }
 @media (min-width: 700px) { .sabor { grid-template-columns: 190px 1fr; gap: 44px; } .sabor-sticker { width: 190px; height: 190px; } }
 
 /* Cómo preparar (diseño del prototipo) */
@@ -332,16 +349,16 @@ small { font-size: 0.85em; }
 .datos-pedido svg { flex: none; margin-top: 4px; color: var(--verde); }
 .bloque-incluye { margin-top: 48px; padding: 28px 24px; border-radius: 22px; background: var(--crema-claro); display: flex; flex-direction: column; gap: 16px; }
 .bloque-incluye h2 { font-size: 1.9rem; }
-.bloque-incluye > ul:not(.filas-frasco) { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px 32px; }
-.bloque-incluye > ul:not(.filas-frasco) li { position: relative; padding-left: 20px; }
-.bloque-incluye > ul:not(.filas-frasco) li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 8px; height: 8px; border-radius: 999px; background: var(--terracota); }
+.bloque-incluye > ul:not(.filas-frasco):not(.contenido-frasco) { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px 32px; }
+.bloque-incluye > ul:not(.filas-frasco):not(.contenido-frasco) li { position: relative; padding-left: 20px; }
+.bloque-incluye > ul:not(.filas-frasco):not(.contenido-frasco) li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 8px; height: 8px; border-radius: 999px; background: var(--terracota); }
 .seccion-otros { padding: 56px 0 80px; display: flex; flex-direction: column; gap: 24px; }
 .seccion-otros h2 { font-size: 2rem; }
 @media (min-width: 900px) {
   .producto { grid-template-columns: 1fr 1fr; gap: 80px; }
   .galeria { position: sticky; top: 120px; }
   .bloque-incluye { padding: 44px 52px; }
-  .bloque-incluye > ul:not(.filas-frasco) { grid-template-columns: 1fr 1fr; }
+  .bloque-incluye > ul:not(.filas-frasco):not(.contenido-frasco) { grid-template-columns: 1fr 1fr; }
 }
 
 /* Elegir tarjeta navideña en la página del box */
@@ -424,3 +441,42 @@ small { font-size: 0.85em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+/* Inicio: tarjetas de los seis sabores */
+.sabores-inicio { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+.sabor-tarjeta { display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: var(--blanco); border: 1px solid var(--borde); }
+.sabor-tarjeta-cabeza { display: flex; align-items: center; gap: 16px; padding: 18px 22px; background: var(--fondo); color: var(--tinta); text-decoration: none; }
+.sabor-tarjeta-cabeza img { flex: none; width: 92px; height: 92px; }
+.sabor-tarjeta-cabeza h3 { font-size: 1.7rem; line-height: 1.15; color: var(--tinta); }
+.sabor-linea { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+.sabor-tarjeta-cuerpo { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 18px 22px 22px; }
+.sabor-tarjeta-cuerpo .sabor-frase { margin: 0; font-style: italic; color: var(--tinta); }
+.sabor-tarjeta-enlace { margin-top: auto; align-self: flex-start; font-weight: 600; color: var(--verde); text-decoration: none; }
+.sabor-tarjeta-enlace:hover, .sabor-tarjeta-cabeza:hover h3 { text-decoration: underline; }
+.sabor-tarjeta .ing-mini { gap: 8px 4px; } .sabor-tarjeta .ing-mini li { width: 62px; }
+@media (max-width: 520px) { .sabor-tarjeta .ing-mini li { width: 56px; } .sabor-tarjeta-cabeza img { width: 78px; height: 78px; } }
+/* Inicio · Nuestros sabores en grande: 3 columnas (2 en tableta, 1 en celular) */
+.sabores-inicio { grid-template-columns: 1fr; gap: 28px; }
+@media (min-width: 640px) { .sabores-inicio { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .sabores-inicio { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+.sabor-tarjeta { border-radius: 26px; box-shadow: 0 10px 30px rgba(74, 52, 40, 0.07); }
+.sabor-tarjeta-cabeza { flex-direction: column; text-align: center; gap: 12px; padding: 30px 24px 24px; }
+.sabor-tarjeta-cabeza img { width: 150px; height: 150px; }
+.sabor-tarjeta-cabeza h3 { font-size: 2.1rem; }
+.sabor-tarjeta-cuerpo { align-items: center; text-align: center; gap: 18px; padding: 24px 22px 28px; }
+.sabor-tarjeta-cuerpo .sabor-frase { font-size: 1.1rem; }
+.sabor-tarjeta .ing-mini { justify-content: center; gap: 10px 3px; }
+.sabor-tarjeta .ing-mini li { width: 68px; font-size: 0.84rem; }
+.sabor-tarjeta .ing-mini img { width: 60px; height: 60px; }
+.sabor-tarjeta-enlace { align-self: center; font-size: 1.05rem; }
+.sabores-preparar { margin: 80px 0 40px; }
+.sabores-preparar h3 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+@media (max-width: 520px) { .sabor-tarjeta-cabeza img { width: 130px; height: 130px; } .sabor-tarjeta .ing-mini li { width: 60px; } .sabor-tarjeta .ing-mini img { width: 52px; height: 52px; } }
+.sabor-tarjeta .ing-mini { gap: 10px 2px; } .sabor-tarjeta .ing-mini li { width: 64px; } .sabor-tarjeta .ing-mini img { width: 58px; height: 58px; }
+@media (max-width: 520px) { .sabor-tarjeta .ing-mini li { width: 60px; } .sabor-tarjeta .ing-mini img { width: 52px; height: 52px; } }
+.sabor-tarjeta-cuerpo .sabor-frase { font-style: normal; font-size: 1.02rem; line-height: 1.5; color: #5A4A3E; }
+/* Ingredientes de las tarjetas con más aire: 4 por fila; si son 5, se reparten 3 + 2 */
+.sabor-tarjeta .ing-mini { gap: 14px 10px; max-width: 100%; margin-inline: auto; }
+.sabor-tarjeta .ing-mini li { width: 76px; gap: 6px; font-size: 0.86rem; }
+.sabor-tarjeta .ing-mini img { width: 60px; height: 60px; }
+.sabor-tarjeta .ing-mini:has(li:nth-child(5)) { max-width: 250px; }
+@media (max-width: 520px) { .sabor-tarjeta .ing-mini { gap: 12px 6px; } .sabor-tarjeta .ing-mini li { width: 68px; } .sabor-tarjeta .ing-mini img { width: 54px; height: 54px; } .sabor-tarjeta .ing-mini:has(li:nth-child(5)) { max-width: 220px; } }

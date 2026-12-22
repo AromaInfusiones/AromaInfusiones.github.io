@@ -35,6 +35,19 @@ const porGrupo = (g) => productos.filter((p) => p.grupo === g);
 const urlProducto = (p) => p.url || (p.grupo === 'doypack' ? 'doypacks/' : `producto/${p.slug}/`);
 // Página de detalle de cada sabor en doypack (ej. producto/doypack-brisa-de-frutos-rojos/)
 const urlSabor = (nombre) => 'producto/doypack-' + nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '/';
+// Frase informativa de cada sabor para "Nuestros sabores" (inicio y página). Se basa solo en los
+// ingredientes y descripciones confirmados; el eslogan de la etiqueta (frase) se mantiene en Doypacks y fichas.
+const FRASE_INFO = {
+  'Brisa de Frutos Rojos': 'Frutos rojos con canela y clavo, para compartir en familia.',
+  'Tropical Dorado': 'Mango y piña con un toque de cúrcuma, dulce y alegre.',
+  'Abrazo Cítrico': 'Naranja, limón y kión: fresca y cálida a la vez.',
+  'Armonía Natural': 'Hierba luisa con frutas y canela, de sabor casero.',
+  'Equilibrio Andino': 'Cedrón y muña, hierbas de nuestra tierra.',
+  'Esencia Roja': 'Hibisco y naranja con canela, intensa y acogedora.'
+};
+const fraseInfo = (sb) => FRASE_INFO[sb.nombre] || sb.frase;
+const saborPorNombre = (n) => cat.sabores.find((s) => s.nombre === n);
+const iconosIngredientes = (p, s) => `<ul class="ing-mini">${s.ingredientes.map((i) => `<li><img src="${p}img/${i.src}" alt="" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><span>${esc(i.nombre)}</span></li>`).join('')}</ul>`;
 // Boxes y detalles que incluyen tarjeta navideña: el cliente elige el modelo con imágenes
 const llevaTarjeta = (x) => x.incluye.some((t) => /tarjeta/i.test(t));
 const variantesTexto = (p) => p.variantes.map((v, i) => (i ? v.nombre.charAt(0).toLowerCase() + v.nombre.slice(1) : v.nombre)).join(' o ');
@@ -67,7 +80,7 @@ const VERSION_JS = huella('app.js');
 
 // ---------- Plantilla común ----------
 const MENU = [
-  ['', 'Inicio'], ['navidad/', 'Navidad 2026'], ['frascos/', 'Frascos'], ['doypacks/', 'Doypacks'], ['como-preparar/', 'Cómo preparar'], ['nosotros/', 'Nosotros']
+  ['', 'Inicio'], ['navidad/', 'Navidad 2026'], ['frascos/', 'Frascos'], ['doypacks/', 'Doypacks'], ['como-preparar/', 'Nuestros sabores'], ['nosotros/', 'Nosotros']
 ];
 const absoluta = (ruta) => (URL_SITIO ? URL_SITIO + '/' + ruta : '');
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
@@ -247,6 +260,17 @@ pagina({
   <div class="beneficio oscuro">${icono('billetera', 40)}<div><h2>Paga con Yape o Plin</h2><p>Pago directo y rápido</p></div></div>
   <div class="beneficio verde">${icono('camion', 40)}<div><h2>Delivery en Lima</h2><p>Distritos seleccionados</p></div></div>
 </section>
+<section class="seccion suave">
+  <div class="contenedor nosotros">
+    ${fotoNosotros(p)}
+    <div class="nosotros-texto">
+      <span class="antetitulo">Sobre nosotros</span>
+      <h2>Nuestra historia</h2>
+      ${HISTORIA.slice(0, 2).map((t) => `<p>${esc(t)}</p>`).join('')}
+      <a class="boton contorno" href="${p}nosotros/">Conoce nuestra historia</a>
+    </div>
+  </div>
+</section>
 <section class="seccion">
   <div class="contenedor">
     <div class="seccion-titulo">
@@ -269,25 +293,32 @@ pagina({
     <div class="acciones centro"><a class="boton" href="${p}frascos/">Ver frascos</a><a class="boton contorno" href="${p}doypacks/">Ver doypacks</a></div>
   </div>
 </section>
-<section class="seccion">
-  <div class="contenedor nosotros">
-    ${fotoNosotros(p)}
-    <div class="nosotros-texto">
-      <span class="antetitulo">Sobre nosotros</span>
-      <h2>Nuestra historia</h2>
-      ${HISTORIA.slice(0, 2).map((t) => `<p>${esc(t)}</p>`).join('')}
-      <a class="boton contorno" href="${p}nosotros/">Conoce nuestra historia</a>
-    </div>
-  </div>
-</section>
-<section class="seccion crema">
+<section class="seccion crema" id="sabores">
   <div class="contenedor">
     <div class="seccion-titulo">
-      <span class="antetitulo">Cómo preparar</span>
-      <h2>Así se prepara una infusión AROMA</h2>
+      <span class="antetitulo">Nuestros sabores</span>
+      <h2>Seis sabores hechos a mano</h2>
+      <p>Frutas, hierbas y especias deshidratadas, sin saborizantes artificiales. Descubre qué lleva cada uno.</p>
+    </div>
+    <ul class="sabores-inicio">
+      ${cat.sabores.map((s) => `<li class="sabor-tarjeta" style="--fondo: ${s.colorFondo}; --tinta: ${s.colorTexto}">
+        <a class="sabor-tarjeta-cabeza" href="${p}${urlSabor(s.nombre)}">
+          <img src="${p}img/${s.sticker.src}" alt="" width="${s.sticker.w}" height="${s.sticker.h}" loading="lazy" decoding="async">
+          <span><span class="sabor-linea">Línea ${esc(s.linea)}</span><h3 class="manuscrita">${esc(s.nombre)}</h3></span>
+        </a>
+        <div class="sabor-tarjeta-cuerpo">
+          <p class="sabor-frase">${esc(fraseInfo(s))}</p>
+          ${iconosIngredientes(p, s)}
+          <a class="sabor-tarjeta-enlace" href="${p}${urlSabor(s.nombre)}">Ver sabor →</a>
+        </div>
+      </li>`).join('')}
+    </ul>
+    <div class="seccion-titulo sabores-preparar">
+      <span class="antetitulo">Preparación</span>
+      <h3>Así se prepara una infusión AROMA</h3>
     </div>
     ${pasosPreparar()}
-    <div class="acciones centro"><a class="boton" href="${p}como-preparar/">Ver la guía de cada sabor</a></div>
+    <div class="acciones centro"><a class="boton" href="${p}como-preparar/">Conoce nuestros sabores</a></div>
   </div>
 </section>
 ${cierre(p)}`
@@ -339,6 +370,25 @@ ${cierre(p)}`
 });
 
 // ---------- Frascos ----------
+// Qué trae un frasco: cada sabor con su sello, cuántas infusiones y sus ingredientes con imagen
+const contenidoFrasco = (p, x) => `<ul class="contenido-frasco">${x.frasco.filas.map(([n, c]) => {
+  const s = saborPorNombre(n);
+  const cant = parseInt(c, 10);
+  return `<li>
+    <img class="mini-sello" src="${p}img/${s.sticker.src}" alt="" width="${s.sticker.w}" height="${s.sticker.h}" loading="lazy" decoding="async">
+    <div class="cf-texto">
+      <div class="cf-nombre"><a href="${p}${urlSabor(n)}" style="color: ${s.colorTexto}">${esc(n)}</a><span class="cf-cant">${cant} ${cant === 1 ? 'infusión' : 'infusiones'}</span></div>
+      ${iconosIngredientes(p, s)}
+    </div>
+  </li>`;
+}).join('')}</ul>`;
+// En qué frascos viene cada sabor (se calcula del catálogo)
+const frascosConSabor = (n) => porGrupo('frasco').map((x) => {
+  const fila = x.frasco.filas.find(([s]) => s === n);
+  return fila ? { nombre: x.nombre.replace(/^Frasco /, ''), cant: parseInt(fila[1], 10) } : null;
+}).filter(Boolean).sort((a, b) => b.cant - a.cant)
+  .map((f) => `${f.nombre} (${f.cant} ${f.cant === 1 ? 'infusión' : 'infusiones'})`);
+
 pagina({
   ruta: 'frascos/', activo: 'frascos/', titulo: 'Frascos de infusiones artesanales',
   descripcion: 'Frascos AROMA con 10 bolsitas de infusiones artesanales: Frutas Silvestres, Hierbas del Campo y Bosque de Sabores. S/ 20 cada uno.',
@@ -351,7 +401,8 @@ pagina({
         <span class="antetitulo">${esc(x.frasco.familia)} · 10 infusiones</span>
         <h2 class="manuscrita" style="color: ${x.frasco.color}">${esc(x.nombre.replace(/^Frasco /, ''))}</h2>
         <p>${esc(x.frasco.desc)}</p>
-        <ul class="filas-frasco">${x.frasco.filas.map(([s, n]) => `<li><span>${esc(s)}</span><span>${esc(n)}</span></li>`).join('')}</ul>
+        <span class="etiqueta-contenido">Qué trae: 10 infusiones</span>
+        ${contenidoFrasco(p, x)}
         <div class="compra-rapida">
           <span class="precio grande">${soles(x.precio)}</span>
           <button type="button" class="boton" data-agregar="${x.id}">Agregar al carrito</button>
@@ -372,7 +423,12 @@ const filaSabor = (p, s) => `<article class="sabor">
     <h3 class="manuscrita" style="color: ${s.colorTexto}">${esc(s.nombre)}</h3>
     <p class="sabor-frase" style="color: ${s.colorTexto}">${esc(s.frase)}</p>
     <p>${esc(s.descripcion)}</p>
+    <span class="etiqueta-contenido">Ingredientes deshidratados</span>
     <ul class="ingredientes">${s.ingredientes.map((i) => `<li><img src="${p}img/${i.src}" alt="" width="${i.w}" height="${i.h}" loading="lazy" decoding="async"><span>${esc(i.nombre)}</span></li>`).join('')}</ul>
+    <ul class="sabor-datos">
+      <li><b>Cada doypack:</b> 10 bolsitas de 5 g de ${esc(s.nombre)}</li>
+      <li><b>También viene en los frascos:</b> ${frascosConSabor(s.nombre).map(esc).join(' · ')}</li>
+    </ul>
     <div class="acciones">
       <button type="button" class="boton" data-agregar="doypack" data-variante="${esc(s.nombre)}">Agregar doypack · ${soles(doypack.precio)}</button>
       <a class="boton" href="${p}${urlSabor(s.nombre)}">Ver detalle</a>
@@ -429,7 +485,7 @@ const tarjetaSabor = (p, sb) => {
   return `<article class="prep-sabor">
         <div class="prep-sabor-cabeza" style="background: ${sb.colorFondo}; color: ${sb.colorTexto}">
           <img src="${p}img/${sb.sticker.src}" alt="Sticker ${esc(sb.nombre)}" width="${sb.sticker.w}" height="${sb.sticker.h}" loading="lazy" decoding="async">
-          <div><h4>${esc(sb.nombre)}</h4><span>${esc(sb.frase)}</span></div>
+          <div><h4>${esc(sb.nombre)}</h4><span>${esc(fraseInfo(sb))}</span></div>
         </div>
         <div class="prep-sabor-cuerpo">
           <p>${esc(largo)}</p>
@@ -447,12 +503,12 @@ const tarjetaSabor = (p, sb) => {
       </article>`;
 };
 pagina({
-  ruta: 'como-preparar/', activo: 'como-preparar/', titulo: 'Cómo preparar las infusiones',
-  descripcion: 'Cómo preparar cada infusión AROMA, qué ingredientes lleva cada sabor, qué trae cada frasco y cómo conservarla.',
+  ruta: 'como-preparar/', activo: 'como-preparar/', titulo: 'Nuestros sabores',
+  descripcion: 'Los seis sabores de AROMA: qué ingredientes lleva cada infusión, qué trae cada frasco, cómo prepararla y cómo conservarla.',
   cuerpo: (p) => `<section class="prep-cabecera">
   <div class="contenedor">
-    <h1>Cómo preparar</h1>
-    <p>Cómo preparar cada infusión AROMA, qué ingredientes lleva y cómo conservarla.</p>
+    <h1>Nuestros sabores</h1>
+    <p>Qué lleva cada infusión AROMA, cómo prepararla y cómo conservarla.</p>
   </div>
 </section>
 <section class="prep-seccion primera" aria-labelledby="t-preparar">
@@ -585,7 +641,7 @@ for (const x of productos.filter((y) => y.slug)) {
     </div>
   </div>
   ${x.incluye.length ? `<section class="bloque-incluye"><h2>Qué incluye</h2><ul>${x.incluye.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${x.nota ? `<p class="nota">${esc(x.nota)}</p>` : ''}</section>` : ''}
-  ${x.frasco ? `<section class="bloque-incluye"><h2>Qué trae el frasco</h2><ul class="filas-frasco">${x.frasco.filas.map(([s, n]) => `<li><span>${esc(s)}</span><span>${esc(n)}</span></li>`).join('')}</ul><p class="nota">10 bolsitas de 5 g · vidrio borosilicato con tapa de bambú · infusionar de 5 a 8 minutos. <a href="${p}doypacks/">Ver los sabores</a>.</p></section>` : ''}
+  ${x.frasco ? `<section class="bloque-incluye"><h2>Qué trae el frasco</h2>${contenidoFrasco(p, x)}<p class="nota">10 bolsitas de 5 g · vidrio borosilicato con tapa de bambú · infusionar de 5 a 8 minutos. <a href="${p}doypacks/">Ver los sabores</a>.</p></section>` : ''}
   <section class="seccion-otros">
     <h2>${x.grupo === 'frasco' ? 'Otros frascos' : 'También te puede gustar'}</h2>
     ${rejilla(p, otros)}

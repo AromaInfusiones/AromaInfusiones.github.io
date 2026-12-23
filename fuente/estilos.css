@@ -480,3 +480,14 @@ small { font-size: 0.85em; }
 .sabor-tarjeta .ing-mini img { width: 60px; height: 60px; }
 .sabor-tarjeta .ing-mini:has(li:nth-child(5)) { max-width: 250px; }
 @media (max-width: 520px) { .sabor-tarjeta .ing-mini { gap: 12px 6px; } .sabor-tarjeta .ing-mini li { width: 68px; } .sabor-tarjeta .ing-mini img { width: 54px; height: 54px; } .sabor-tarjeta .ing-mini:has(li:nth-child(5)) { max-width: 220px; } }
+/* Tarjetas navideñas más grandes: galería a 2 por fila y selector del box a 2 por fila */
+.tarjetas { grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 40px 36px; }
+.tarjeta-modelo img { max-height: 620px; width: 100%; height: auto; object-fit: contain; border: 0; box-shadow: 0 0 0 1px #8A6A4F, 0 12px 30px rgba(74, 52, 40, 0.12); }
+.tarjeta-modelo figcaption { font-size: 1.15rem; }
+.tarjetas-opcion { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opcion-tarjeta span { padding: 10px; gap: 8px; }
+.opcion-tarjeta img { height: 170px; }
+.opcion-tarjeta b { font-size: 1rem; }
+@media (min-width: 1300px) { .opcion-tarjeta img { height: 190px; } }
+@media (max-width: 520px) { .opcion-tarjeta img { height: 120px; } }
+.tarjeta-modelo img { width: auto; max-width: 100%; object-fit: initial; }

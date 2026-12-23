@@ -30,7 +30,9 @@ const waEnlace = (texto) => `https://wa.me/${WA}?text=${encodeURIComponent(texto
 const WA_GENERAL = waEnlace('Hola, AROMA. Vi su página web y quisiera hacer un pedido.');
 const FRASCOS_OPCION = ['Frutas Silvestres', 'Hierbas del Campo', 'Bosque de Sabores'];
 
-const productos = cat.productos;
+// "ocultos" en sitio.config.json: ids o slugs de productos que no se muestran por ahora (sin borrarlos del catálogo)
+const OCULTOS = new Set(cfg.ocultos || []);
+const productos = cat.productos.filter((p) => !OCULTOS.has(p.id) && !OCULTOS.has(p.slug));
 const porGrupo = (g) => productos.filter((p) => p.grupo === g);
 const urlProducto = (p) => p.url || (p.grupo === 'doypack' ? 'doypacks/' : `producto/${p.slug}/`);
 // Página de detalle de cada sabor en doypack (ej. producto/doypack-brisa-de-frutos-rojos/)
